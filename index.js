@@ -82,3 +82,17 @@ checkTickets();
 cron.schedule('*/10 * * * *', () => {
     checkTickets();
 });
+
+// --- DUMMY WEB SERVER FOR RENDER ---
+// Render Web Services require an open port to stay alive.
+const express = require('express');
+const app = express();
+const port = process.env.PORT || 3000;
+
+app.get('/', (req, res) => {
+    res.send('Spider-Man Ticket Checker is alive and running! 🕷️');
+});
+
+app.listen(port, () => {
+    console.log(`Dummy web server listening on port ${port}`);
+});
