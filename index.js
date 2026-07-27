@@ -33,6 +33,17 @@ async function checkTickets() {
             }
         });
 
+        // The Cineplex API returns a 200 OK HTTP status even when the token expires!
+        // Instead of triggering the 'catch' block, it returns a JSON payload with code 401.
+        if (response.data?.code === 401 || response.data?.status === 'error') {
+            console.log('⚠️ ALERT: Bearer token has expired!');
+            await sendNotification(
+                '⚠️ Action Required: Cineplex Token Expired',
+                'The API token for your ticket checker has expired. Please open the website, get a new Bearer token from the Network tab, and update your Environment Variables on Render.'
+            );
+            return;
+        }
+
         const status = response.data?.data?.status;
 
         if (status === 1) {
